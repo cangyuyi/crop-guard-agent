@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title">
+<title id="title">Crop Guard · 作物用药合规与离线评测</title>
+<defs>
+<linearGradient id="sky" x2="1" y2="0"><stop stop-color="#100f29"/><stop offset="1" stop-color="#135952"/></linearGradient>
+<linearGradient id="light" x2="1" y2="1"><stop stop-color="#afffd0"/><stop offset="1" stop-color="#32c493"/></linearGradient>
+<linearGradient id="dark" x2="1" y2="1"><stop stop-color="#367f81"/><stop offset="1" stop-color="#135952"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff9dc"/><stop offset="1" stop-color="#ffb580"/></linearGradient>
+<linearGradient id="wire" x2="1" y2="0"><stop stop-color="#367f81"/><stop offset="1" stop-color="#afffd0"/></linearGradient>
+<radialGradient id="glow" cx=".78" cy=".52" r=".49"><stop stop-color="#afffd0"/><stop offset="1" stop-color="#32c493" stop-opacity="0"/></radialGradient>
+<clipPath id="panel"><rect x="0" y="0" width="1200" height="390" rx="22" fill="#fff" /></clipPath><clipPath id="leaf"><path d="M-164 0Q-33 -219 176 0Q-33 219-164 0"/></clipPath></defs>
+<style>text{font-family:Inter,Helvetica Neue,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif} @media(max-width:480px){.copy{transform:translate(-29px,-18px) scale(1.1)}}</style>
+<g clip-path="url(#panel)" stroke-linejoin="round" stroke-linecap="round">
+<rect x="0" y="0" width="1200" height="390" rx="0" fill="url(#sky)" /><rect x="0" y="0" width="1200" height="390" rx="0" fill="url(#glow)" opacity=".68"/><circle cx="1155" cy="15" r="0.9" fill="#fff" opacity=".47"/>
+<circle cx="644" cy="265" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="566" cy="271" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="961" cy="114" r="1.4" fill="#fff" opacity=".47"/>
+<circle cx="534" cy="261" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="860" cy="269" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="988" cy="52" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="1077" cy="160" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="894" cy="26" r="0.9" fill="#fff" opacity=".47"/>
+<circle cx="588" cy="86" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="959" cy="224" r="1.4" fill="#fff" opacity=".47"/>
+<circle cx="666" cy="245" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="728" cy="147" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="751" cy="30" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="1150" cy="31" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="661" cy="42" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="1116" cy="254" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="1022" cy="222" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="1186" cy="96" r="1.4" fill="#fff" opacity=".47"/>
+<circle cx="1055" cy="273" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="1020" cy="130" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="1077" cy="262" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="964" cy="200" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="953" cy="159" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="1048" cy="241" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="1132" cy="127" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="673" cy="28" r="0.9" fill="#fff" opacity=".47"/>
+<circle cx="1017" cy="38" r="1.2" fill="#fff" opacity=".47"/>
+<circle cx="636" cy="137" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="811" cy="49" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="966" cy="269" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="1032" cy="204" r="1.3" fill="#fff" opacity=".47"/>
+<circle cx="499" cy="209" r="0.5" fill="#fff" opacity=".47"/>
+<circle cx="881" cy="184" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="710" cy="240" r="0.7" fill="#fff" opacity=".47"/>
+<circle cx="931" cy="18" r="1.5" fill="#fff" opacity=".47"/>
+<circle cx="659" cy="217" r="0.8" fill="#fff" opacity=".47"/>
+<circle cx="889" cy="193" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="1184" cy="37" r="1.1" fill="#fff" opacity=".47"/>
+<circle cx="1139" cy="143" r="1.0" fill="#fff" opacity=".47"/>
+<circle cx="651" cy="15" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="519" cy="2" r="0.6" fill="#fff" opacity=".47"/>
+<circle cx="1023" cy="16" r="1.4" fill="#fff" opacity=".47"/><circle cx="937" cy="184" r="165" fill="none" stroke="#afffd0" stroke-opacity=".48"/><circle cx="937" cy="184" r="185" fill="none" stroke="#afffd0" stroke-width="2" stroke-dasharray="1 8" stroke-opacity=".73"/><path d="M0 384Q260 372 438 330T677 246T946 262T1210 182V400H0Z" fill="#367f81" opacity=".7"/><path d="M0 400C287 320 436 378 620 292S917 448 1210 216V400Z" fill="#14253b" /><path d="M0 395C287 320 436 378 620 292S917 448 1210 216" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.80"/>
+<path d="M0 398C287 326 436 380 620 298S917 451 1210 225" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.78"/>
+<path d="M0 401C287 332 436 382 620 304S917 454 1210 234" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.75"/>
+<path d="M0 404C287 338 436 384 620 310S917 457 1210 243" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.73"/>
+<path d="M0 407C287 344 436 386 620 316S917 460 1210 252" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.70"/>
+<path d="M0 410C287 350 436 388 620 322S917 463 1210 261" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.68"/>
+<path d="M0 413C287 356 436 390 620 328S917 466 1210 270" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.65"/>
+<path d="M0 416C287 362 436 392 620 334S917 469 1210 279" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.63"/>
+<path d="M0 419C287 368 436 394 620 340S917 472 1210 288" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.60"/>
+<path d="M0 422C287 374 436 396 620 346S917 475 1210 297" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.58"/>
+<path d="M0 425C287 380 436 398 620 352S917 478 1210 306" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.55"/>
+<path d="M0 428C287 386 436 400 620 358S917 481 1210 315" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.53"/>
+<path d="M0 431C287 392 436 402 620 364S917 484 1210 324" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.50"/>
+<path d="M0 434C287 398 436 404 620 370S917 487 1210 333" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.48"/>
+<path d="M0 437C287 404 436 406 620 376S917 490 1210 342" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.45"/>
+<path d="M0 440C287 410 436 408 620 382S917 493 1210 351" fill="none" stroke="url(#wire)" stroke-width="1.8" opacity="0.43"/>
+<path d="M0 443C287 416 436 410 620 388S917 496 1210 360" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.40"/>
+<path d="M0 446C287 422 436 412 620 394S917 499 1210 369" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.38"/>
+<path d="M0 449C287 428 436 414 620 400S917 502 1210 378" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.35"/>
+<path d="M0 452C287 434 436 416 620 406S917 505 1210 387" fill="none" stroke="url(#wire)" stroke-width="1" opacity="0.33"/><g transform="translate(675 101) scale(0.84)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(1138 62) scale(0.8)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(1092 326) scale(0.58)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(733 253) scale(0.52)" >
+<path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16Z" fill="#fff5cf" />
+</g>
+<g transform="translate(937 192)" >
+<g transform="rotate(-37)" >
+<path d="M-164 0Q-33 -219 176 0Q-33 219-164 0" fill="url(#light)" /><path d="M-164 0H176Q-33 219-164 0" fill="#127463" /><path d="M-149 0q26 -8 41 -26M-149 0q26 8 41 26" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-129 0q26 -8 41 -49M-129 0q26 8 41 49" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-109 0q26 -8 41 -67M-109 0q26 8 41 67" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-89 0q26 -8 41 -82M-89 0q26 8 41 82" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-69 0q26 -8 41 -93M-69 0q26 8 41 93" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-49 0q26 -8 41 -101M-49 0q26 8 41 101" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-29 0q26 -8 41 -105M-29 0q26 8 41 105" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M-9 0q26 -8 41 -105M-9 0q26 8 41 105" fill="none" stroke="#87e6ac" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M11 0q26 -8 41 -101M11 0q26 8 41 101" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M31 0q26 -8 41 -93M31 0q26 8 41 93" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M51 0q26 -8 41 -82M51 0q26 8 41 82" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M71 0q26 -8 41 -67M71 0q26 8 41 67" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M91 0q26 -8 41 -49M91 0q26 8 41 49" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/>
+<path d="M111 0q26 -8 41 -26M111 0q26 8 41 26" fill="none" stroke="#e0ffad" stroke-width="2.5" opacity=".78" clip-path="url(#leaf)"/><path d="M-190 0H163" fill="none" stroke="#f0ffc9" stroke-width="5" />
+</g>
+<path d="M-132 -86v-19q0-13 13-13h19m200 0h19q13 0 13 13v19m0 172v19q0 13-13 13h-19m-200 0h-19q-13 0-13-13v-19" fill="none" stroke="#beffe6" stroke-width="4" /><rect x="-165" y="-4" width="330" height="8" rx="4" fill="#a2ffab" opacity=".4"/><rect x="-165" y="-2" width="330" height="4" rx="2" fill="#edff95" /><g transform="translate(120 85) scale(1.175)" >
+<circle cx="0" cy="0" r="40" fill="#dbff89" /><path d="M-17 1l11 12 24-27" fill="none" stroke="#15564c" stroke-width="8" />
+</g>
+
+</g>
+<g class="copy">
+<path d="M68 65h9l7 23 7-16h7l7 16 7-23h9l-11 34h-8l-7-16-7 16h-8z" fill="#afffd0" /><text x="145" y="91" font-size="24" fill="#afffd0" font-weight="650" letter-spacing="3">02   /   AGENT EVAL</text>
+<text x="62" y="221" font-size="94" fill="#fff7e8" font-weight="720" letter-spacing="1">Crop Guard</text>
+<text x="68" y="297" font-size="35" fill="#f7f1ff" font-weight="500" letter-spacing="2">作物用药合规与离线评测</text>
+</g>
+</g>
+</svg>
