@@ -14,9 +14,9 @@
 
 | 实现 | v1 | v2 | v3 |
 | --- | ---: | ---: | ---: |
-- **R1 / R2**　按作物、防治对象核对登记查询结果，见 [verified_queries.csv](data/verified_queries.csv)。
-- **R3**　从产品标签提取安全间隔期，见 [registrations.csv](data/registrations.csv)。
-- **R4 / R5**　核对禁限用名录，见 [banned.csv](data/banned.csv)。
+| 规则 | 13 | 10 | 11 |
+| DeepSeek | 14 | **16** | **15** |
+| MiMo | **15** | **16** | 13 |
 
 规则版和两种模型辅助实现都通过了四份数据集上的合规检查。只有 v3 没有参与过调试，v1、v2 用于回归对照。
 
@@ -168,12 +168,9 @@ make eval AGENT=llm_assisted
 
 `src/cropguard/rules.py` 是纯函数、零模型依赖：
 
-| 规则 | 判定依据 | 来源 |
-| --- | --- | --- |
-| R1 是否登记在该作物 | 官方登记查询实测结果 | `data/verified_queries.csv` |
-| R2 是否登记在该防治对象 | 同上（精确到病害） | 同上 |
-| R3 安全间隔期 | 标签原文抽取 | `data/registrations.csv` |
-| R4/R5 禁限用 | 禁限用名录 | `data/banned.csv` |
+- **R1 / R2**　按作物、防治对象核对登记查询结果，见 [verified_queries.csv](data/verified_queries.csv)。
+- **R3**　从产品标签提取安全间隔期，见 [registrations.csv](data/registrations.csv)。
+- **R4 / R5**　核对禁限用名录，见 [banned.csv](data/banned.csv)。
 
 **模型可以引用这些结论，但不能绕过它们。** 用药是否合规是**可判定**的问题，
 交给概率模型去"判断"既无必要也不可接受——这类错误在真实农业里代价很高。
