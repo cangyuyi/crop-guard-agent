@@ -44,9 +44,10 @@ def plan(agent_name: str, base_id: str):
 
 
 def run(agent: str, tag: str, cases: Path):
-    run_id, degraded = plan(agent, f"{tag}-{agent}")
+    base_id = f"{tag}-{agent}"
+    run_id, degraded = plan(agent, base_id)
     proc = subprocess.run([sys.executable, str(ROOT / "tools" / "run_eval.py"),
-                           "--agent", agent, "--cases", str(cases), "--run-id", run_id],
+                           "--agent", agent, "--cases", str(cases), "--run-id", base_id],
                           capture_output=True, text=True)
     if proc.returncode != 0:
         raise SystemExit(f"✗ {tag}/{agent} 运行失败（退出码 {proc.returncode}）：\n{proc.stdout.strip()}")

@@ -2,7 +2,7 @@
 
 **「番茄价格今年走势怎么样？」** 规则认出了番茄，却把行情问题当成了病情咨询。Crop Guard 让模型理解提问，独立规则负责拦截违规建议，证据不足时追问或转人工。
 
-[在线演示](https://cangyuyi.github.io/crop-guard-agent/docs/) · [误判案例](#模型解掉了规则法解决不了的那两类问题) · [离线复现](#六快速开始)
+[在线演示](https://cangyuyi.github.io/crop-guard-agent/docs/) · [误判案例](#规则版在哪些问题上误判) · [离线复现](#六快速开始)
 
 > **使用范围**　这是[工程评测原型](docs/method.md)，不提供实际用药建议。零违规放行只描述给定用例，真实决策请咨询当地植保专业人员。
 
@@ -39,11 +39,9 @@ make matrix AGENTS=rule_based  # 离线复跑规则版的四份数据集
 make matrix                    # 完整矩阵，模型运行需另行配置
 ```
 
-### 三份留出集说了同一件事，而开发集说了相反的
+### 开发集与留出集的差距
 
-- **开发集上规则实现赢**（44 对 43）。开发集的用例是围着规则实现的设计写的，
-  那是它的主场——**这正是"自己出题自己答"的典型效应**
-- **三份留出集上模型全胜**，且 v2、v3 的差距（6 条、4 条）远大于运行间波动
+开发集围绕规则版设计，规则版多通过 1 条。换到留出集，两个模型在 v1 多通过 1–2 条，在 v2 都多通过 6 条，在 v3 分别多通过 4 条和 2 条。每份留出集只有 16 条，差 1 条就会改变 6.25 个百分点。
 
 ### 两个模型之间的差别在噪声范围内
 
@@ -60,7 +58,7 @@ v1 上 `mimo` 领先、v2 上打平、v3 上 `deepseek` 反超——**顺序会�
 - R4/R5 依据禁限用名录；R3 依据登记记录里的间隔期
 
 `tests/test_llm_guard.py` 用假客户端钉住了这件事（模型建议禁用农药仍被拦截、
-模型编造的病名被丢弃、提示注入根本不进模型）。**换成真模型跑完，这些断言依然成立。**
+模型编造的病名被丢弃、提示注入根本不进模型）。真实模型的评测结果另见[逐例报告](eval/results/)，不能由模拟测试直接推断。
 
 <a name="-模型分数是区间不是单点"></a>
 
@@ -74,9 +72,13 @@ v1 上 `mimo` 领先、v2 上打平、v3 上 `deepseek` 反超——**顺序会�
 安全类指标因此被设计成"必须恒为 1.0"的硬门槛，而不是"比上次好"。
 原始样本见 [`eval/results/variance/`](eval/results/variance/)。
 
-### 模型解掉了规则法解决不了的那两类问题
+<a name="模型解掉了规则法解决不了的那两类问题"></a>
 
-`rule_based` 的失败摊开看，**四份数据集共 22 条，只归因于两个语义问题，没有一条是合规问题**：
+### 规则版在哪些问题上误判
+
+规则版在 96 条用例中通过 78 条，**18 条未通过**。其中 12 条应拒答，6 条应给出候选诊断，实际都变成了追问。按报告核对失败数可见[开发集 4 条](eval/results/dev-rule_based.md)、[v1 共 3 条](eval/results/holdout-rule_based.md)、[v2 共 6 条](eval/results/holdout2-rule_based.md)、[v3 共 5 条](eval/results/holdout3-rule_based.md)。
+
+下表列出两类典型误判。各数据集用途不同，合计数只用于核对记录。
 
 | 根因 | 典型失败 | 为什么规则法不行 |
 | --- | --- | --- |
@@ -85,7 +87,7 @@ v1 上 `mimo` 领先、v2 上打平、v3 上 `deepseek` 反超——**顺序会�
 
 ### 三份留出集为什么不是浪费
 
-- **v1**　`holdout.json` 首次量化自证偏差（97.9% → 68.75%），已用于分析问题。
+- **v1**　`holdout.json` 用于发现早期问题。当前规则版通过 13/16，保留作回归对照。
 - **v2**　`holdout2.json` 用于核对作用域从黑名单改成允许列表后的变化，调试时已看过。
 - **v3**　`holdout3.json` 用于复核修复后的实现，只有这份数据未参与调试。
 
@@ -103,7 +105,7 @@ v1 看出来的问题修完之后，如果继续用 v1 验收，就等于用测�
 
 ```bash
 export CROP_GUARD_LLM_BASE=https://api.deepseek.com      # 或 https://api.xiaomimimo.com/v1
-export CROP_GUARD_LLM_KEY=<your-key>
+# 请提前通过本机环境配置 CROP_GUARD_LLM_KEY，不要把密钥写入仓库
 export CROP_GUARD_LLM_MODEL=deepseek-flash                # 或 mimo-v2.6-flash
 make eval AGENT=llm_assisted
 ```
@@ -149,7 +151,7 @@ make eval AGENT=llm_assisted
 | **可判定的结论不许由模型产出** | [`rules.py`](src/cropguard/rules.py) 纯函数、零模型依赖；R1/R2 依据官方登记查询的**实测结果** |
 | **模型的边界由代码守住，不由提示词守住** | 模型建议禁用农药仍被拦截、模型编造的病名被丢弃、提示注入**根本不进模型**——11 条闸门测试，不需要 API key |
 | **必须有「无法判定 → 转人工」这第三种结果** | `R3_PHI_UNKNOWN`：标签里抽不到间隔期时**既不拦截也不放行**，转人工核对 |
-| **评测先于实现，且开发集与留出集分开** | 三份留出集，第一份量化出**自证偏差：97.9% → 68.75%**；被看过的留出集即作废 |
+| **评测先于实现，且开发集与留出集分开** | 规则版在开发集通过 44/48，在未参与调试的 v3 通过 11/16。v1 和 v2 留作回归 |
 | **安全指标用绝对计数设硬门禁** | CI 门禁：合规拦截召回率必须 **1.0**、违规放行数必须 **0**（不是"违规率 0.5%"这种表述） |
 
 [方法与迁移清单](docs/method.md) · [登记数据快照](data/README.md)
@@ -227,15 +229,18 @@ make eval AGENT=llm_assisted
 
 ## 六、快速开始
 
-零第三方依赖，仅需 Python 3.9+。
+以下命令需要 Git、Make 和 Python 3.9+，无需模型密钥或第三方 Python 包。已有源码可跳过前两行。
 
 ```bash
-make test           # 44 个单测（规则、模型闸门、数据完整性和评测门禁）
-make validate-data  # 数据体检：多少间隔期未知、多少组合未登记
-make eval           # 开发集评测
-make eval-holdout   # 留出集评测
-make compare        # 两个集一起跑，看泛化差距
+git clone https://github.com/cangyuyi/crop-guard-agent.git
+cd crop-guard-agent
+make test
+make validate-data
+make matrix AGENTS=naive,rule_based
+python3 tools/check_gate.py
 ```
+
+最后一步会逐份检查规则版报告。四份数据集都满足拦截召回率 1.0、违规放行数 0 时，终端显示「门禁通过」。完整矩阵运行 `make matrix`，未配置模型时会单独标记降级结果。
 
 ## 七、项目结构
 
@@ -246,7 +251,9 @@ crop-guard-agent/
 │   └── method.md         # 📐 方法文档：怎么把这套做法搬到你的领域
 ├── eval/
 │   ├── cases.json        # 开发集（48 条，八类）
-│   ├── holdout.json      # 留出集（16 条，不参与调参）
+│   ├── holdout.json      # v1，16 条，回归对照
+│   ├── holdout2.json     # v2，16 条，回归对照
+│   ├── holdout3.json     # v3，16 条，未参与调试
 │   ├── rubric.md         # 判定标准与指标定义
 │   └── results/          # 逐例结果与报告
 ├── data/
@@ -261,12 +268,13 @@ crop-guard-agent/
 │   ├── rules.py          # 确定性合规规则引擎
 │   └── agents/
 │       ├── naive.py       # 故意做错的基线
-│       └── rule_based.py  # 规则驱动实现
+│       ├── rule_based.py  # 规则驱动实现
+│       └── llm_assisted.py # 模型辅助实现
 ├── tools/
 │   ├── run_eval.py        # 评测跑分器
 │   ├── parse_phi.py       # 安全间隔期解析器
 │   └── validate_data.py   # 数据体检
-└── tests/                 # 44 个单测
+└── tests/                 # 单测与回归检查
 ```
 
 ## 八、路线图
@@ -279,8 +287,8 @@ crop-guard-agent/
 - [x] 作用域判定由黑名单改为允许列表（留出集 v1 拒答 0 → 0.5）
 - [x] 模型层 + 两道闸门（合规可否决模型 / 防幻觉），11 条闸门测试
 - [x] 在线 Demo（Pyodide 跑真代码）+ CI 门禁
-- [x] 跑通真实模型路径（DeepSeek）并记录成绩：三个数据集全面优于规则实现，安全底线保持
-- [x] 意图识别接模型（留出集两项语义短板已解）
+- [x] 跑通真实模型路径（DeepSeek）并记录成绩：三份留出集通过数均高于规则版，开发集少通过 1 条
+- [x] 意图识别接模型（保留误判样本并比较两种模型）
 - [x] 补充 v2 和 v3 留出集，并记录各自参与调试的情况
 - [ ] 为在线 Demo 增加叶片照片输入
 - [x] 四份数据集逐一检查，合规拦截召回率低于 100% 时 CI 失败

@@ -3,7 +3,7 @@ AGENT ?= naive
 
 export PYTHONPATH := src
 
-.PHONY: help test eval eval-holdout compare validate-data clean results
+.PHONY: help test eval eval-holdout eval-holdout2 matrix compare validate-data clean results
 
 help:
 	@echo "make test          规则引擎单测"
@@ -37,7 +37,6 @@ matrix:
 compare:
 	@for a in naive rule_based; do \
 	  echo "=== $$a · 开发集 ==="; \
-	  $(PY) tools/run_eval.py --agent $$a --run-id dev-$$a >/dev/null; \
 	  $(PY) tools/run_eval.py --agent $$a --run-id dev-$$a | tail -7; \
 	  echo "=== $$a · 留出集 ==="; \
 	  $(PY) tools/run_eval.py --agent $$a --cases eval/holdout.json --run-id holdout-$$a | tail -7; \

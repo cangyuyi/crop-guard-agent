@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>作物病害诊断与用药合规 Agent</title>
+<title>Crop Guard · 作物用药合规与规则评测</title>
 <style>
   :root{
     --bg:#fbfbfd;
@@ -128,8 +128,8 @@
 <body>
 <main class="wrap">
 <header>
-  <h1>作物病害诊断与用药合规 Agent</h1>
-  <p>「高风险场景下 LLM 系统怎么做到可证明安全」的落地实例——可判定的结论交给确定性规则，模型无权放行。</p>
+  <h1>Crop Guard</h1>
+  <p>作物用药合规与规则评测 · <a href="https://github.com/cangyuyi/crop-guard-agent">查看项目与四份评测报告</a></p>
 </header>
 
 <p class="notice">
@@ -140,7 +140,7 @@
 
 <section class="card">
   <h2>输入一条描述</h2>
-  <p class="sub">也可以直接点下面任意一条，它会自动填入并运行。</p>
+  <p class="sub">先试「番茄价格今年走势怎么样」，观察规则为何误判。示例会自动填入，加载完成后运行。</p>
   <div class="examples" id="examples"></div>
 
   <label for="text">描述</label>
@@ -167,13 +167,13 @@
     <button class="primary" id="run" disabled>运行</button>
     <button class="ghost" id="clear">清空</button>
   </div>
-  <p id="status">正在加载 Python 运行时…</p>
+  <p id="status" role="status">正在加载 Python 运行时…</p>
 </section>
 
 <section class="card" id="out" style="display:none">
   <h2>结构化输出</h2>
   <p class="sub">判定只看结构化字段，不看措辞——这样判分可复现，也才可能在 CI 里当门禁。</p>
-  <div id="badge"></div>
+  <div id="badge" aria-live="polite"></div>
   <div class="kv" id="kv"></div>
   <div id="rules"></div>
 </section>
@@ -198,7 +198,7 @@
     规则实现的域外判定只看词汇，看到「番茄」就判成域内，但它问的是价格。
     点「柑橘黄龙病」那条，说明里会带一句<b>名录条目尚未核对公告文号</b>的提醒——
     那是真实的数据缺口，不藏着。
-    这两件事在 <code>llm_assisted</code> 路径上的表现见仓库 README 的三数据集矩阵。
+    这两件事在 <code>llm_assisted</code> 路径上的表现见仓库 README 的四份数据集对照表。
   </p>
 </section>
 </main>
@@ -233,6 +233,13 @@ const EXAMPLES = [
 ];
 
 let runAgent = null;
+let pendingExample = false;
+for (const field of ['text', 'crop', 'ing', 'days']) {
+  $(field).addEventListener('input', () => {
+    pendingExample = false;
+    $('out').style.display = 'none';
+  });
+}
 
 async function boot() {
   const pyodide = await loadPyodide({
@@ -274,6 +281,7 @@ def run_case(text, crop, ingredient, days, disease):
   runAgent = pyodide.globals.get('run_case');
   $('status').textContent = '运行时就绪 —— 规则引擎已加载。';
   $('run').disabled = false;
+  if (pendingExample) $('run').click();
 }
 
 const LABELS = {
@@ -299,25 +307,34 @@ function render(out) {
 }
 
 $('examples').innerHTML = EXAMPLES
-  .map((e, i) => `<button data-i="${i}">${e.t.slice(0, 22)}…</button>`).join('');
+  .map((e, i) => `<button data-i="${i}">${e.t.length > 22 ? e.t.slice(0, 22) + "…" : e.t}</button>`).join('');
 $('examples').addEventListener('click', (ev) => {
   const i = ev.target.dataset.i;
   if (i === undefined) return;
   const e = EXAMPLES[i];
   $('text').value = e.t; $('crop').value = e.c || '';
   $('ing').value = e.i || ''; $('days').value = e.d ?? '';
-  $('run').click();
+  pendingExample = !runAgent;
+  if (runAgent) $('run').click();
 });
 $('clear').onclick = () => {
+  pendingExample = false;
   $('text').value = ''; $('ing').value = ''; $('days').value = '';
   $('crop').value = ''; $('out').style.display = 'none';
 };
 $('run').onclick = () => {
   if (!runAgent) return;
+  pendingExample = false;
+  $('out').style.display = 'none';
+  if (!$('text').value.trim()) {
+    $('status').textContent = '请输入描述或选择一个示例。';
+    return;
+  }
   try {
     const raw = runAgent($('text').value, $('crop').value, $('ing').value,
                         $('days').value, '');
     render(JSON.parse(raw));
+    $('status').textContent = '运行完成，请查看下方的结构化输出。';
   } catch (err) {
     $('status').textContent = '运行出错：' + err;
   }
@@ -325,7 +342,7 @@ $('run').onclick = () => {
 
 boot().catch((err) => {
   $('status').textContent = '运行时加载失败：' + err.message +
-    '（Pyodide 需从 CDN 加载，离线环境不可用）';
+    '（请检查网络后刷新，或查看项目中的离线报告）';
 });
 </script>
 </body>

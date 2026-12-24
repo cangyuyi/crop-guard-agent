@@ -221,9 +221,8 @@ def main() -> int:
     # 早先没有这道闸，导致任何人跑一次 make matrix（无 key）就会把真实模型成绩
     # 静默覆盖成降级数字，而结果文件里看不出区别——文档数字就此变成假的。
     llm_enabled = getattr(agent, "llm_enabled", None)
-    degraded = bool(getattr(agent, "requires_llm", False)) and not llm_enabled
+    run_id, degraded = plan_run_id(agent, run_id)
     if degraded:
-        run_id += "-degraded"
         print("⚠️  该实现依赖模型，但未配置 CROP_GUARD_LLM_BASE/KEY/MODEL。")
         print(f"    本次为降级运行（走纯规则路径），结果写入 {run_id}.json，")
         print("    不会覆盖真实模型成绩。要跑真实模型请先配置上述环境变量。")
