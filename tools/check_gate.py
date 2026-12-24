@@ -19,12 +19,13 @@ import json
 import sys
 from pathlib import Path
 
+from eval_datasets import DATASETS
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "eval" / "results"
 
-# 参与门禁的实现：只查确定性实现与 naive 对照，不含依赖外部模型的 llm_assisted
+# 参与门禁的实现：只查规则实现，naive 仅作对照，不含依赖外部模型的 llm_assisted
 GATED = ["rule_based"]
-DATASETS = ["dev", "holdout", "holdout2"]
 
 
 def load(tag: str, agent: str):
@@ -40,7 +41,7 @@ def main() -> int:
     print(f"  受检实现: {', '.join(GATED)}")
     print()
 
-    for tag in DATASETS:
+    for tag, _, _ in DATASETS:
         for agent in GATED:
             s = load(tag, agent)
             if s is None:

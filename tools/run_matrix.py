@@ -25,12 +25,8 @@ from cropguard.agents import build  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from run_eval import plan_run_id  # noqa: E402
 
-DATASETS = [
-    ("dev", ROOT / "eval" / "cases.json", "开发集（用例与实现同源，分数会偏高）"),
-    ("holdout", ROOT / "eval" / "holdout.json", "留出集 v1（已用于发现问题，不再充当验收）"),
-    ("holdout2", ROOT / "eval" / "holdout2.json", "留出集 v2（已被修复过程看过，作为回归用）"),
-    ("holdout3", ROOT / "eval" / "holdout3.json", "留出集 v3（验收自审修复后的当前状态）"),
-]
+from eval_datasets import DATASETS  # noqa: E402
+
 ALL_AGENTS = ["naive", "rule_based", "llm_assisted"]
 METRICS = [
     ("pass_rate", "总通过率"),
@@ -91,10 +87,10 @@ def main() -> int:
             print(f"   - {tag}/{agent} → eval/results/{run_id}.json")
 
     if "rule_based" in agents:
-        print("\n### 泛化差距（rule_based：开发集 → 留出集 v2）\n")
-        dev, h2 = data[("dev", "rule_based")], data[("holdout2", "rule_based")]
+        print(f"\n### 泛化差距（rule_based：开发集 → {DATASETS[-1][0]}）\n")
+        dev, latest = data[("dev", "rule_based")], data[(DATASETS[-1][0], "rule_based")]
         for key, name in METRICS:
-            d, h = dev.get(key), h2.get(key)
+            d, h = dev.get(key), latest.get(key)
             if isinstance(d, (int, float)) and isinstance(h, (int, float)):
                 print(f"  {name}: {d:g} → {h:g}  （{h - d:+g}）")
     return 0

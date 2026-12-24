@@ -29,7 +29,7 @@ eval-holdout:
 eval-holdout2:
 	$(PY) tools/run_eval.py --agent $(AGENT) --cases eval/holdout2.json --run-id holdout2-$(AGENT)
 
-# 全矩阵：3 个实现 × 3 个数据集
+# 全矩阵：3 个实现 × 4 个数据集
 matrix:
 	$(PY) tools/run_matrix.py $(if $(AGENTS),--agents $(AGENTS),)
 
